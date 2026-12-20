@@ -51,6 +51,16 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 /* manifolds: the worlds each Reality ships with */
 #mv{position:relative;margin:34px 0 0 30px;opacity:0;transform:translateY(8px);transition:opacity .9s ease 1s,transform .9s ease 1s}
 #rs.on #mv{opacity:1;transform:none}
+#gl{position:relative;margin:34px 0 0 30px;opacity:0;transform:translateY(8px);transition:opacity .9s ease 1.2s,transform .9s ease 1.2s}
+#rs.on #gl{opacity:1;transform:none}
+#gl::before{content:"";position:absolute;left:-25px;top:-34px;height:42px;border-left:1px dashed rgba(79,179,255,.45)}
+#gl::after{content:"";position:absolute;left:-29px;top:10px;width:9px;height:9px;border-radius:50%;border:1.5px dashed #4fb3ff}
+#glc{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;margin:10px 0 0;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:6px 6px 0 0;background:#000;cursor:ew-resize;touch-action:pan-y;box-shadow:0 0 0 1px #1d2130,0 0 48px rgba(79,179,255,.08)}
+#gld{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#080a12;border-radius:0 0 6px 6px;box-shadow:0 0 0 1px #1d2130;padding:8px 10px;font-size:11px;letter-spacing:.14em;color:#6d7390}
+#gld button{background:none;border:1px solid #2a2f45;color:#9aa1bb;font:11px ui-monospace,monospace;letter-spacing:.14em;padding:8px 10px;min-height:36px;cursor:pointer;border-radius:4px}
+#gld button:hover,#gld button[aria-pressed=true]{color:#f2c46d;border-color:#f2c46d}
+#glp{display:flex;gap:6px;flex-wrap:wrap}
+#glm{margin-top:8px;font-size:12px;line-height:1.5;color:#9aa1bb;min-height:3em}
 #mv::before{content:"";position:absolute;left:-25px;top:-34px;height:42px;border-left:1px dashed rgba(238,106,60,.45)}
 #mv::after{content:"";position:absolute;left:-29px;top:10px;width:9px;height:9px;border-radius:50%;border:1.5px dashed #ee6a3c}
 #mvc{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;margin:10px 0 0;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:6px 6px 0 0;background:#03040a;cursor:pointer;box-shadow:0 0 0 1px #1d2130}
@@ -135,6 +145,14 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   <div id="mvS" class="mvx"><div class="mvxb"><span id="mvSt"></span><span id="mvSn"></span><button id="mvSa">AUTO</button><button id="mvSd">NEW DEAL</button><button id="mvSr">RESTART</button></div><div id="mvSb" aria-label="Solitaire"></div><div id="mvSm" class="mvxm"></div></div>
   <div id="mvC" class="mvx"><div class="mvxb"><span>CHESS · YOU PLAY WHITE</span><button id="mvCu">UNDO</button><button id="mvCr">NEW GAME</button></div><div id="mvCb" role="grid" aria-label="Chess board"></div><div id="mvCm" class="mvxm"></div></div>
   <div id="mvH" class="mvx"><div class="mvxb"><span>CHORDS · A DISTRIBUTION BOARD</span><button id="mvHp" aria-pressed="false">▶ PLAY</button></div><canvas id="mvHc" width="320" height="180" aria-label="Chords board: move across it to play"></canvas><div id="mvHm" class="mvxm">Press play, then move across the board. Left to right blends four chords by how close you are to each.</div></div>
+ </div>
+ <div id="gl">
+  <div class="y">NEXT · 2027</div>
+  <div class="t">Glasses on</div>
+  <div class="v">the same landing, through display glasses: a picture for each eye, pinned in the room while your head turns. Your phone is the pointer, sound comes from where things are, and the room knows where on Earth it is.</div>
+  <canvas id="glc" width="320" height="180" aria-label="The Robin's landing seen through glasses, one picture per eye"></canvas>
+  <div id="gld"><span id="glp" role="group" aria-label="Show"></span><button id="gls" aria-pressed="false">♪ SPATIAL SOUND</button></div>
+  <div id="glm" aria-live="polite"></div>
  </div>
  </div>
 </div>
@@ -580,5 +598,53 @@ document.getElementById('x').onclick=close;rs.addEventListener('click',e=>{if(e.
   onClose.push(k=>{if(k!=='h'){stop();cancelAnimationFrame(raf);raf=0}});
   new MutationObserver(()=>{if(!rs.classList.contains('on')){stop();cancelAnimationFrame(raf);raf=0}}).observe(rs,{attributes:true,attributeFilter:['class']});
  })();
+})();
+/* ===== Glasses on: the landing through display glasses (public cut; a simulation, not yet run on real glasses) ===== */
+(()=>{const $=id=>document.getElementById(id),c=$('glc'),x=c.getContext('2d'),land=$('mvc');x.imageSmoothingEnabled=false;
+ const PH=[{id:'on',n:'PUT ON',d:2.5,m:'Putting the glasses on. The phone screen gives way to two pictures, one for each eye, on black: display glasses add light, so black is see-through.'},
+  {id:'turn',n:'TURN',d:4.5,m:'Turn your head. The landing stays where it is in the room; only the pictures move. Drag across the view to turn it yourself.'},
+  {id:'point',n:'POINT',d:5,m:'Your phone is the pointer. Its top edge casts the ray; point at a world on the dock, then press.'},
+  {id:'sound',n:'HEAR',d:3.5,m:'Chords opens and plays from where it sits. As your head turns past it, the sound moves from one ear to the other. Switch on spatial sound to hear it.'},
+  {id:'anchor',n:'ANCHOR',d:3.5,m:'The room is anchored to the Earth: the glasses read the magnetic field and check it against the planet\'s model for this place. Austin: 46,140 nT, dipping 58.6°. Consistent.'}];
+ const TOT=PH.reduce((a,p)=>a+p.d,0),FOV=50,PX=160/FOV;
+ const APPS=[{n:'PAST',col:'#2b4c7e',a:'#d9482b',f:261.6},{n:'SOL',col:'#f6f1e7',a:'#d9482b',f:329.6},{n:'CHESS',col:'#f2c14e',a:'#2b4c7e',f:392},{n:'CHORDS',col:'#d9482b',a:'#f2c14e',f:523.3}];
+ let run=false,rf=0,t0=0,hold=null,manual=null,ctx=null,nodes=null,on=false;
+ const phaseAt=t=>{let s=t%TOT;for(let i=0;i<PH.length;i++){if(s<PH[i].d)return[i,s/PH[i].d,s];s-=PH[i].d}return[0,0,0]};
+ const yawAt=(k,f)=>{if(manual!==null)return manual;const id=PH[k].id;if(id==='turn')return 22*Math.sin(f*Math.PI*2);if(id==='sound')return 28-38*f;if(id==='anchor')return 8*Math.sin(f*Math.PI*2);return 0};
+ const target=(k,f)=>PH[k].id==='point'?Math.min(3,Math.floor(f*4.4)):PH[k].id==='sound'?3:-1;
+ const az=i=>(i-1.5)*9;
+ function eye(e,k,f,yaw,s){const ox=e*160,d=e?-2:2,cx=ox+80;x.save();x.beginPath();x.rect(ox,0,160,180);x.clip();x.fillStyle='#000';x.fillRect(ox,0,160,180);
+  /* compass strip: the heading the glasses read */
+  x.fillStyle=PH[k].id==='anchor'?'#4fd18b':'#3a4058';x.font='6px ui-monospace,monospace';x.textAlign='center';
+  for(let h=-180;h<=180;h+=15){const sx=cx+(h-yaw)*PX;if(sx<ox-4||sx>ox+164)continue;x.fillRect(sx|0,4,1,h%45?2:4);if(h%90===0)x.fillText(['S','W','N','E','S'][(h+180)/90],sx,15)}
+  /* the landing, pinned in the room */
+  const wx=Math.round(cx+(0-yaw)*PX+d-52),wy=40;x.fillStyle='rgba(79,179,255,.10)';x.fillRect(wx-2,wy-2,108,62);x.drawImage(land,wx,wy,104,58);
+  /* the dock, under it */
+  const tg=target(k,f);APPS.forEach((p,i)=>{const tx=Math.round(cx+(az(i)-yaw)*PX+d-11),ty=106,hot=i===tg;
+   x.fillStyle=hot?p.a:'#141a2c';x.fillRect(tx-1,ty-1,24,14);x.fillStyle=p.col;x.fillRect(tx,ty,22,12);x.fillStyle='#03040a';x.fillText(p.n.slice(0,5),tx+11,ty+8.5);
+   if(PH[k].id==='sound'&&i===3)for(let r=0;r<3;r++){const rr=((s*28+r*14)%42);x.strokeStyle=`rgba(242,193,78,${(1-rr/42)*.8})`;x.beginPath();x.arc(tx+11,ty+6,rr,0,Math.PI*2);x.stroke()}});
+  /* the phone's ray */
+  if(tg>=0){const tx=cx+(az(tg)-yaw)*PX+d,ty=112,px0=ox+112,py0=182;x.strokeStyle=PH[k].id==='point'&&f>.84?'#4fd18b':'rgba(242,196,109,.85)';x.setLineDash([3,2]);x.beginPath();x.moveTo(px0,py0);x.lineTo(tx,ty);x.stroke();x.setLineDash([]);x.fillStyle='#f2c46d';x.fillRect(tx-1,ty-1,3,3)}
+  if(PH[k].id==='anchor'){x.fillStyle='#4fd18b';x.textAlign='left';x.fillText('ANCHORED · 46140 nT · OK',ox+6,172)}
+  x.restore()}
+ function frame(now){if(!run)return;if(!t0)t0=now;const t=(now-t0)/1000,[k,f,s]=phaseAt(t),yaw=yawAt(k,f);
+  if(k!==hold){hold=k;$('glm').textContent=PH[k].m;[...$('glp').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k))}
+  if(PH[k].id==='on'){x.fillStyle='#000';x.fillRect(0,0,320,180);const g=Math.min(1,f*1.6);if(g<1){x.globalAlpha=1-g;x.drawImage(land,0,0,320,180);x.globalAlpha=1}
+   if(f>.45){x.globalAlpha=Math.min(1,(f-.45)*2.4);eye(0,k,f,0,s);eye(1,k,f,0,s);x.globalAlpha=1}}
+  else{eye(0,k,f,yaw,s);eye(1,k,f,yaw,s)}
+  if(PH[k].id!=='on'||f>.45){x.fillStyle='#1d2130';x.fillRect(159,0,2,180)}
+  sound(k,f,yaw);rf=requestAnimationFrame(frame)}
+ function sound(k,f,yaw){if(!on||!ctx)return;const live=PH[k].id==='sound',g=live?Math.sin(f*Math.PI)*.12:0,pan=Math.max(-1,Math.min(1,Math.sin((az(3)-yaw)*Math.PI/90)*1.6));
+  nodes.g.gain.setTargetAtTime(g,ctx.currentTime,.05);nodes.p.pan.setTargetAtTime(pan,ctx.currentTime,.05)}
+ function audio(){if(ctx)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A();const g=ctx.createGain(),p=ctx.createStereoPanner?ctx.createStereoPanner():null;g.gain.value=0;
+  [261.6,329.6,392,523.3].forEach((fq,i)=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type=i?'sine':'triangle';o.frequency.value=fq;og.gain.value=i?.22:.3;o.connect(og);og.connect(g);o.start()});
+  if(p){g.connect(p);p.connect(ctx.destination)}else g.connect(ctx.destination);nodes={g,p:p||{pan:{setTargetAtTime(){}}}}}
+ $('gls').onclick=e=>{on=!on;e.currentTarget.setAttribute('aria-pressed',on);if(on){audio();ctx&&ctx.resume()}else if(ctx)nodes.g.gain.setTargetAtTime(0,ctx.currentTime,.03)};
+ PH.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.n;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{const off=PH.slice(0,i).reduce((a,q)=>a+q.d,0);t0=performance.now()-off*1000;manual=null};$('glp').appendChild(b)});
+ let mt=0;const drag=e=>{const r=c.getBoundingClientRect(),u=((e.clientX-r.left)/r.width)%.5*2;manual=(u-.5)*60;clearTimeout(mt);mt=setTimeout(()=>{manual=null},2500)};
+ c.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)drag(e)});c.addEventListener('pointerleave',()=>{clearTimeout(mt);mt=setTimeout(()=>{manual=null},800)});
+ const start=()=>{if(run)return;run=true;t0=0;hold=null;rf=requestAnimationFrame(frame)},stop=()=>{run=false;cancelAnimationFrame(rf);if(ctx)nodes.g.gain.setTargetAtTime(0,ctx.currentTime,.03)};
+ new MutationObserver(()=>rs.classList.contains('on')?start():stop()).observe(rs,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(rs.classList.contains('on'))start()});
 })();
 </script></body></html>
