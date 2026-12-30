@@ -130,24 +130,26 @@ button:focus-visible,a:focus-visible{outline:2px solid #f2c46d;outline-offset:3p
 #tabr button:first-child{margin-left:auto}#tabr button:last-child{margin-right:auto}
 #tabr button:hover{color:#f2f0ea}#tabr button[aria-current=true]{color:#f2c46d;border-color:#f2c46d}
 #x{position:static;flex:none;width:46px;height:46px}
-#rsw{margin:0 auto}#tl,#rv,#mv,#gl,#fm{scroll-margin-top:84px}
-/* the film */
-#fm{position:relative;margin:34px 0 26px 30px;opacity:0;transform:translateY(8px);transition:opacity .9s ease 1.3s,transform .9s ease 1.3s}
-#rs.on #fm{opacity:1;transform:none}
-#fm::before{content:"";position:absolute;left:-25px;top:-34px;height:42px;border-left:1px dashed rgba(155,123,255,.5)}
-#fm::after{content:"";position:absolute;left:-29px;top:10px;width:9px;height:9px;border-radius:50%;border:1.5px dashed #9b7bff}
-#fmp{position:relative;margin-top:10px;aspect-ratio:16/9;background:#000;border-radius:6px 6px 0 0;overflow:hidden;box-shadow:0 0 0 1px #1d2130,0 0 60px rgba(155,123,255,.12)}
-#fmv{width:100%;height:100%;display:block;object-fit:contain;background:#000}
-#fmb{position:absolute;inset:0;width:100%;background:rgba(0,0,0,.12);border:0;cursor:pointer;color:#f2f0ea;display:grid;place-items:center}
-#fmb span{display:flex;align-items:center;gap:10px;background:rgba(2,3,8,.82);border:1px solid #f2c46d;border-radius:4px;padding:12px 18px;font:13px ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.08em}
-#fmb:hover span{background:#f2c46d;color:#0a0a10}
-#fm.play #fmb{display:none}
-#fmd{background:#080a12;border-radius:0 0 6px 6px;box-shadow:0 0 0 1px #1d2130;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap}
-#fmd button{background:none;border:1px solid #2a2f45;color:#9aa1bb;font:11px ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.08em;padding:8px 10px;min-height:44px;cursor:pointer;border-radius:4px}
-#fmd button:hover,#fmd button[aria-pressed=true]{color:#f2c46d;border-color:#f2c46d}
-#fmm{margin-top:10px;font-size:13px;line-height:1.55;color:#9aa1bb;min-height:4.7em}
-#fmc{margin-top:6px;font-size:11px;color:#6d7390}
-@media (max-width:520px){#rs{padding:0 16px 24px}#tabs{margin:0 -16px}#tl{padding-left:22px}.it::before{left:-21px}#tl::before{left:5px}#rv,#mv,#gl,#fm{margin-left:0}#rv::before,#rv::after,#mv::before,#mv::after,#gl::before,#gl::after,#fm::before,#fm::after{display:none}#tabr button{padding:0 6px;letter-spacing:0}#x{width:42px}}
+#rsw{margin:0 auto}#tl,#rv,#mv,#gl,.fm{scroll-margin-top:84px}
+/* the films */
+.fmc a{color:#9fc4ff}
+#vm::before{border-color:rgba(127,180,255,.5)}#vm::after{border-color:#7fb4ff}
+.fm{position:relative;margin:34px 0 26px 30px;opacity:0;transform:translateY(8px);transition:opacity .9s ease 1.3s,transform .9s ease 1.3s}
+#rs.on .fm{opacity:1;transform:none}
+.fm::before{content:"";position:absolute;left:-25px;top:-34px;height:42px;border-left:1px dashed rgba(155,123,255,.5)}
+.fm::after{content:"";position:absolute;left:-29px;top:10px;width:9px;height:9px;border-radius:50%;border:1.5px dashed #9b7bff}
+.fmp{position:relative;margin-top:10px;aspect-ratio:16/9;background:#000;border-radius:6px 6px 0 0;overflow:hidden;box-shadow:0 0 0 1px #1d2130,0 0 60px rgba(155,123,255,.12)}
+.fmv{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.fmb{position:absolute;inset:0;width:100%;background:rgba(0,0,0,.12);border:0;cursor:pointer;color:#f2f0ea;display:grid;place-items:center}
+.fmb span{display:flex;align-items:center;gap:10px;background:rgba(2,3,8,.82);border:1px solid #f2c46d;border-radius:4px;padding:12px 18px;font:13px ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.08em}
+.fmb:hover span{background:#f2c46d;color:#0a0a10}
+.fm.play .fmb{display:none}
+.fmd{background:#080a12;border-radius:0 0 6px 6px;box-shadow:0 0 0 1px #1d2130;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap}
+.fmd button{background:none;border:1px solid #2a2f45;color:#9aa1bb;font:11px ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.08em;padding:8px 10px;min-height:44px;cursor:pointer;border-radius:4px}
+.fmd button:hover,.fmd button[aria-pressed=true]{color:#f2c46d;border-color:#f2c46d}
+.fmm{margin-top:10px;font-size:13px;line-height:1.55;color:#9aa1bb;min-height:4.7em}
+.fmc{margin-top:6px;font-size:11px;color:#6d7390}
+@media (max-width:520px){#rs{padding:0 16px 24px}#tabs{margin:0 -16px}#tl{padding-left:22px}.it::before{left:-21px}#tl::before{left:5px}#rv,#mv,#gl,.fm{margin-left:0}#rv::before,#rv::after,#mv::before,#mv::after,#gl::before,#gl::after,.fm::before,.fm::after{display:none}#tabr button{padding:0 clamp(3px,1.15vw,6px);letter-spacing:0;font-size:clamp(10px,2.75vw,11px)}#tabs{gap:0;padding-left:4px;padding-right:2px}#x{width:42px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style></head><body>
 <canvas id="bg" width="320" height="180"></canvas>
@@ -195,14 +197,23 @@ button:focus-visible,a:focus-visible{outline:2px solid #f2c46d;outline-offset:3p
   <div id="gld"><span id="glp" role="group" aria-label="Show"></span><button id="gls" aria-pressed="false">♪ SPATIAL SOUND</button></div>
   <div id="glm" aria-live="polite"></div>
  </div>
- <div id="fm">
+ <div id="vm" class="fm">
+  <div class="y">NOW · REAL DATA</div>
+  <div class="t">Vela Monitor</div>
+  <div class="v">the Vela pulsar, watched since 1969: every recorded glitch, and a test of whether its magnetic field is twisted. The physics runs on our OS, and LCIS helps draw it.</div>
+  <div class="fmp"><video class="fmv" playsinline preload="none" poster="media/vela-poster.jpg" controlslist="nodownload" disablepictureinpicture aria-label="Vela Monitor, a 60 second film with sound and on-screen text"><source src="media/vela-monitor.mp4" type="video/mp4"></video><button class="fmb" aria-label="Play Vela Monitor with sound"><span>▶ Play, 1:00, with sound</span></button></div>
+  <div class="fmd" role="group" aria-label="Chapters"></div>
+  <div class="fmm" aria-live="polite">Tap a chapter to jump straight to it. The star, field and beam are a model, not to scale.</div>
+  <div class="fmc">Glitches: <a href="https://www.jb.man.ac.uk/pulsar/glitches/gTable.html" target="_blank" rel="noopener">Jodrell Bank Glitch Catalogue</a>. Beam: Rookyard et al. 2015. Slowdown: Lyne et al. 1996. ∆P\Q · © 2026 PQRS Holdings LLC.</div>
+ </div>
+ <div id="fm" class="fm">
   <div class="y">NEXT · IN PRODUCTION</div>
   <div class="t">∆CCC, the film</div>
   <div class="v">what comes after the last black hole? It starts from Roger Penrose’s published idea that the far end of one universe can join the beginning of another, and asks one more question. Drawn frame by frame with LCIS, our own light and physics renderer.</div>
-  <div id="fmp"><video id="fmv" playsinline preload="none" poster="media/dccc-poster.jpg" controlslist="nodownload" disablepictureinpicture aria-label="∆CCC, a 72 second film with music and on-screen text"><source src="media/dccc.mp4" type="video/mp4"></video><button id="fmb" aria-label="Play the film with sound"><span>▶ Play, 1:12, with sound</span></button></div>
-  <div id="fmd" role="group" aria-label="Chapters"></div>
-  <div id="fmm" aria-live="polite">Tap a chapter to jump straight to it. ∆CCC is a hypothesis we are working on, not a result.</div>
-  <div id="fmc">∆P\Q · © 2026 PQRS Holdings LLC. All rights reserved.</div>
+  <div class="fmp"><video class="fmv" playsinline preload="none" poster="media/dccc-poster.jpg" controlslist="nodownload" disablepictureinpicture aria-label="∆CCC, a 72 second film with music and on-screen text"><source src="media/dccc.mp4" type="video/mp4"></video><button class="fmb" aria-label="Play the film with sound"><span>▶ Play, 1:12, with sound</span></button></div>
+  <div class="fmd" role="group" aria-label="Chapters"></div>
+  <div class="fmm" aria-live="polite">Tap a chapter to jump straight to it. ∆CCC is a hypothesis we are working on, not a result.</div>
+  <div class="fmc">∆P\Q · © 2026 PQRS Holdings LLC. All rights reserved.</div>
  </div>
  </div>
 </div>
@@ -390,7 +401,7 @@ fx.addEventListener('pointermove',e=>{const h=onStar(e.clientX,e.clientY);hover=
 fx.addEventListener('click',e=>{if(!onStar(e.clientX,e.clientY)||!landedFlag)return;burst=.9;hint.style.opacity=0;setTimeout(replay,420)});
 function close(){rs.classList.remove('on');if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 /* ===== every world is one tap away: objects in the sky, tabs above the page, and a link for each ===== */
-const WORLDS=[['research','Research','tl'],['realities','Realities','rv'],['manifolds','Manifolds','mv'],['glasses','Glasses','gl'],['film','∆CCC','fm']];
+const WORLDS=[['research','Research','tl'],['realities','Realities','rv'],['manifolds','Manifolds','mv'],['glasses','Glasses','gl'],['vela','Vela','vm'],['film','∆CCC','fm']];
 const tabs={},SEEN={};let holdTab=0;
 function mark(id){for(const k in tabs)if((tabs[k].getAttribute('aria-current')==='true')!==(k===id)){tabs[k].setAttribute('aria-current',k===id);if(k===id){const b=tabs[k],r=b.parentNode;r.scrollTo({left:b.offsetLeft-r.offsetLeft-r.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}}}
 function openAt(id){const w=WORLDS.find(q=>q[0]===id)||WORLDS[0],was=rs.classList.contains('on');rs.classList.add('on');holdTab=performance.now()+900;mark(w[0]);
@@ -405,14 +416,15 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{SEEN[e.target.id]=e.isInter
 const quiet=()=>!!SEEN.film||!SEEN.rvc;
 (()=>{const nav=document.getElementById('sky'),sv=nav.querySelector('svg'),NS='http://www.w3.org/2000/svg';
  /* x, y as a share of the screen: upright, then wide */
- const POS={realities:[[.17,.235],[.40,.20]],manifolds:[[.83,.215],[.90,.17]],glasses:[[.17,.655],[.44,.66]],film:[[.83,.635],[.89,.64]]};
+ const POS={realities:[[.17,.235],[.40,.20]],manifolds:[[.83,.215],[.90,.17]],glasses:[[.17,.655],[.44,.66]],film:[[.83,.635],[.89,.64]],vela:[[.5,.74],[.665,.80]]};
  const ART={
   realities(g){g.fillStyle='#4fd18b';for(let i=0;i<5;i++)for(let j=0;j<5;j++)if([14,31,31,14,10][j]>>i&1)g.fillRect(17+i*5,16+j*5,4,4);g.strokeStyle='rgba(79,209,139,.5)';g.strokeRect(9.5,9.5,39,36)},
   manifolds(g){const c=['#ee6a3c','#f2c14e','#9fd8df','#2b6cc4'];for(let i=0;i<4;i++){g.fillStyle=c[i];g.fillRect(14+(i%2)*16,14+(i>>1)*16,13,13)}},
   glasses(g){g.strokeStyle='#4fb3ff';g.lineWidth=1.6;for(const x of[9,32]){g.beginPath();g.roundRect(x,22,17,13,5);g.stroke();g.fillStyle='rgba(79,179,255,.16)';g.fill()}g.beginPath();g.moveTo(26,27);g.quadraticCurveTo(29,24,32,27);g.stroke()},
+  vela(g){const l=g.createLinearGradient(8,50,50,8);l.addColorStop(0,'rgba(127,180,255,0)');l.addColorStop(.5,'rgba(190,220,255,.95)');l.addColorStop(1,'rgba(127,180,255,0)');g.fillStyle=l;g.beginPath();g.moveTo(29,29);g.lineTo(5,46);g.lineTo(12,53);g.closePath();g.moveTo(29,29);g.lineTo(53,12);g.lineTo(46,5);g.closePath();g.fill();g.strokeStyle='rgba(127,160,255,.7)';g.lineWidth=1;for(const r of[9,15]){for(const k of[-1,1]){g.save();g.translate(29,29);g.rotate(.79);g.beginPath();g.ellipse(0,k*r*.75,r*.62,r*.75,0,0,7);g.stroke();g.restore()}}g.fillStyle='#dcebff';g.beginPath();g.arc(29,29,5,0,7);g.fill()},
   film(g){const h=g.createRadialGradient(29,29,8,29,29,26);h.addColorStop(0,'rgba(255,180,80,.55)');h.addColorStop(1,'rgba(255,150,40,0)');g.fillStyle=h;g.fillRect(0,0,58,58);g.lineWidth=2.4;g.strokeStyle='#ffd9a0';g.beginPath();g.arc(29,28,11,Math.PI*1.02,Math.PI*1.98);g.stroke();g.lineWidth=1;g.beginPath();g.arc(29,28,10.4,0,Math.PI);g.stroke();
    g.fillStyle='#000';g.beginPath();g.arc(29,28,9,0,7);g.fill();g.save();g.translate(29,30);g.rotate(-.12);const l=g.createLinearGradient(-26,0,26,0);l.addColorStop(0,'rgba(255,200,120,0)');l.addColorStop(.3,'#fff3dc');l.addColorStop(.75,'#ffb45a');l.addColorStop(1,'rgba(255,140,40,0)');g.strokeStyle=l;g.lineWidth=2.6;g.beginPath();g.moveTo(-26,0);g.quadraticCurveTo(0,5,26,0);g.stroke();g.restore()}};
- const els={};for(const[id,name]of WORLDS.slice(1)){const b=document.createElement('button'),c=document.createElement('canvas');c.width=c.height=116;const g=c.getContext('2d');g.scale(2,2);ART[id](g);b.append(c,name);b.setAttribute('aria-label','Open '+(id==='film'?'∆CCC, the film':name));b.onclick=()=>openAt(id);nav.appendChild(b);const l=document.createElementNS(NS,'line');sv.appendChild(l);els[id]=[b,l]}
+ const els={};for(const[id,name]of WORLDS.slice(1)){const b=document.createElement('button'),c=document.createElement('canvas');c.width=c.height=116;const g=c.getContext('2d');g.scale(2,2);ART[id](g);b.append(c,name);b.setAttribute('aria-label','Open '+(id==='film'?'∆CCC, the film':id==='vela'?'Vela Monitor':name));b.onclick=()=>openAt(id);nav.appendChild(b);const l=document.createElementNS(NS,'line');sv.appendChild(l);els[id]=[b,l]}
  const place=()=>{const o=FH>FW?0:1;for(const id in els){const[x,y]=POS[id][o],X=Math.max(56,Math.min(FW-56,x*FW)),Y=Math.max(98,Math.min(FH-150,y*FH)),[b,l]=els[id];b.style.left=X+'px';b.style.top=Y+'px';const d=Math.hypot(SX-X,SY-Y),k=34/d,m=(SR*4.4)/d;l.setAttribute('x1',X+(SX-X)*k);l.setAttribute('y1',Y+(SY-Y)*k);l.setAttribute('x2',SX-(SX-X)*m);l.setAttribute('y2',SY-(SY-Y)*m)}};
  addEventListener('resize',place);place()})();
 {const h=location.hash.slice(1);if(WORLDS.some(w=>w[0]===h))requestAnimationFrame(()=>openAt(h))}
@@ -678,27 +690,32 @@ const wmark=c=>{c.save();c.font='bold 8px ui-monospace,Menlo,monospace';c.textAl
  })();
 })();
 /* ===== ∆CCC, the film: chapters, one sound at a time ===== */
-(()=>{const v=document.getElementById('fmv'),box=document.getElementById('fm'),row=document.getElementById('fmd'),msg=document.getElementById('fmm');
- const CH=[[0,'Last star','The bright blue stars go first. The small red ones burn for trillions of years, and then they go too.'],
-  [12,'Last hole','Gravity bends light, so you see the far side of the disc lifted above the hole. Every ray in this shot is computed.'],
-  [26.5,'Shines away','Hawking predicted in 1974 that black holes slowly radiate, hotter as they shrink. Nobody has observed it yet.'],
-  [36.8,'No ruler','With no mass left, nothing can keep time or measure a length. Every cell here is the same size; only the picture shrinks them.'],
-  [47.6,'Beginning','Sound rings through the first plasma and freezes as light breaks free. We still see that light today, as the microwave background.'],
-  [56,'New sky','Ripples grow into a web, and the web into galaxies. Is anything remembered from before? ∆CCC is a hypothesis, not a result.']];
+function player(id,src,CH){const box=document.getElementById(id),$=c=>box.querySelector('.'+c),v=$('fmv'),row=$('fmd'),msg=$('fmm');
  const play=()=>{const p=v.play();if(p)p.catch(()=>{msg.textContent='The film could not start here. Reload the page and tap play again.'})};
  /* a host that cannot serve part of a file cannot seek, so there the film is fetched whole once */
- let whole=null;const jump=t=>{const go=()=>{v.currentTime=t;play();setTimeout(async()=>{if(Math.abs(v.currentTime-t)<4||whole)return;msg.textContent='Loading the film…';try{whole=URL.createObjectURL(await(await fetch('media/dccc.mp4')).blob());v.src=whole;v.addEventListener('loadedmetadata',()=>{v.currentTime=t;now=-1;play()},{once:true})}catch(e){msg.textContent='That chapter could not load. Check the connection and tap again.'}},700)};
+ let whole=null;const jump=t=>{const go=()=>{v.currentTime=t;play();setTimeout(async()=>{if(Math.abs(v.currentTime-t)<4||whole)return;msg.textContent='Loading the film…';try{whole=URL.createObjectURL(await(await fetch(src)).blob());v.src=whole;v.addEventListener('loadedmetadata',()=>{v.currentTime=t;now=-1;play()},{once:true})}catch(e){msg.textContent='That chapter could not load. Check the connection and tap again.'}},700)};
   if(v.readyState>0)go();else{v.addEventListener('loadedmetadata',go,{once:true});v.preload='auto';v.load()}};
  const btn=CH.map(([t,n],i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed','false');b.onclick=()=>jump(t+.05);row.appendChild(b);return b});
  const fs=document.createElement('button');fs.textContent='⛶ Full screen';fs.onclick=()=>{const f=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(f)try{const r=f.call(v);r&&r.catch&&r.catch(()=>{})}catch(e){}if(v.paused)play()};row.appendChild(fs);
  let now=-1;const at=()=>{if(!box.classList.contains('play'))return;let k=0;CH.forEach((c,i)=>{if(v.currentTime>=c[0])k=i});if(k!==now){now=k;btn.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));msg.textContent=CH[k][2]}};
  v.addEventListener('timeupdate',at);v.addEventListener('seeked',at);
- v.addEventListener('play',()=>{SEEN.film=true;box.classList.add('play');v.controls=true;document.dispatchEvent(new Event('pqrs:film'))});
- const rest=()=>{SEEN.film=false};v.addEventListener('pause',rest);
+ v.addEventListener('play',()=>{SEEN.film=id;box.classList.add('play');v.controls=true;document.dispatchEvent(new CustomEvent('pqrs:film',{detail:id}))});
+ const rest=()=>{if(SEEN.film===id)SEEN.film=false};v.addEventListener('pause',rest);
  v.addEventListener('ended',()=>{rest();box.classList.remove('play');v.controls=false;now=-1;btn.forEach(b=>b.setAttribute('aria-pressed','false'));v.load()});
- v.addEventListener('contextmenu',e=>e.preventDefault());document.getElementById('fmb').onclick=play;
+ v.addEventListener('contextmenu',e=>e.preventDefault());$('fmb').onclick=play;
+ document.addEventListener('pqrs:film',e=>{if(e.detail!==id)v.pause()});
  new MutationObserver(()=>{if(!rs.classList.contains('on'))v.pause()}).observe(rs,{attributes:true,attributeFilter:['class']});
-})();
+}
+player('vm','media/vela-monitor.mp4',[[0,'Vela','A neutron star left by a supernova. It spins about 11 times a second.'],
+ [7.4,'Pulse','We see a flash each time its beam sweeps past Earth. Here it is slowed 22 times.'],
+ [18,'Glitches','Vela slows down, then suddenly speeds up. All 26 recorded glitches are here, 1969 to 2024. Bigger jumps ring lower and louder.'],
+ [40.4,'Twisted?','If its field were twisted throughout, the pulse would be 123° wide. The measured width is about 20°, so that is ruled out. A twist far from the star is still possible.']]);
+player('fm','media/dccc.mp4',[[0,'Last star','The bright blue stars go first. The small red ones burn for trillions of years, and then they go too.'],
+  [12,'Last hole','Gravity bends light, so you see the far side of the disc lifted above the hole. Every ray in this shot is computed.'],
+  [26.5,'Shines away','Hawking predicted in 1974 that black holes slowly radiate, hotter as they shrink. Nobody has observed it yet.'],
+  [36.8,'No ruler','With no mass left, nothing can keep time or measure a length. Every cell here is the same size; only the picture shrinks them.'],
+  [47.6,'Beginning','Sound rings through the first plasma and freezes as light breaks free. We still see that light today, as the microwave background.'],
+  [56,'New sky','Ripples grow into a web, and the web into galaxies. Is anything remembered from before? ∆CCC is a hypothesis, not a result.']]);
 /* ===== Glasses on: the landing through display glasses (public cut; a simulation, not yet run on real glasses) ===== */
 (()=>{const $=id=>document.getElementById(id),c=$('glc'),x=c.getContext('2d'),land=$('mvc');x.imageSmoothingEnabled=false;
  const PH=[{id:'on',n:'PUT ON',d:2.5,m:'Putting the glasses on. The phone screen gives way to two pictures, one for each eye, on black: display glasses add light, so black is see-through.'},
