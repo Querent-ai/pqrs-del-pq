@@ -134,6 +134,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #f2c46d;outline-offset:3p
 /* the films */
 .fmc a{color:#9fc4ff}
 #vm::before{border-color:rgba(127,180,255,.5)}#vm::after{border-color:#7fb4ff}
+#tb{margin-top:30px}#tb::before{border-color:rgba(242,196,109,.5)}#tb::after{border-color:#f2c46d}
 .fm{position:relative;margin:34px 0 26px 30px;opacity:0;transform:translateY(8px);transition:opacity .9s ease 1.3s,transform .9s ease 1.3s}
 #rs.on .fm{opacity:1;transform:none}
 .fm::before{content:"";position:absolute;left:-25px;top:-34px;height:42px;border-left:1px dashed rgba(155,123,255,.5)}
@@ -170,6 +171,15 @@ button:focus-visible,a:focus-visible{outline:2px solid #f2c46d;outline-offset:3p
   <div class="it" style="transition-delay:.25s"><div class="y">2013</div><div class="t">Fractal dimension × 2D/3D wavelets</div><div class="v">multi-attribute seismic · <a href="https://doi.org/10.2118/164417-MS" target="_blank" rel="noopener">SPE-164417-MS</a> · Manama</div></div>
   <div class="it" style="transition-delay:.35s"><div class="y">2013</div><div class="t">Gangotri glacier · InSAR coherence &amp; ASTER</div><div class="v"><i>Int. J. Remote Sensing</i> 34(24) · with Famiglietti, Fielding, Crippen, Syed, Gupta</div></div>
   <div class="it" style="transition-delay:.45s"><div class="y">NOW</div><div class="t">Quantum intelligence</div><div class="v">PQRS · The Querent · ∆P\Q</div></div>
+ </div>
+ <div id="tb" class="fm">
+  <div class="y">NEXT · 2027</div>
+  <div class="t">The Toolbox</div>
+  <div class="v">every Reality opens on an everyday desk: notes, stickies, to-dos and a clipboard that never leaves the device. Beside it, a terminal where every tool is a command, and keys that drive the TV, the set-top box and the computer over their own wires.</div>
+  <div class="fmp"><video class="fmv" playsinline preload="none" poster="media/toolbox-poster.jpg" controlslist="nodownload" disablepictureinpicture aria-label="The Toolbox, a 33 second film with on-screen text"><source src="media/toolbox.mp4" type="video/mp4"></video><button class="fmb" aria-label="Play the Toolbox film"><span>▶ Play, 0:33</span></button></div>
+  <div class="fmd" role="group" aria-label="Chapters"></div>
+  <div class="fmm" aria-live="polite">Tap a chapter to jump straight to it. 131 tools on thirteen shelves, with the Desk and Keys first.</div>
+  <div class="fmc">∆P\Q · © 2026 PQRS Holdings LLC. All rights reserved.</div>
  </div>
  <div id="rv">
   <div class="y">NEXT · 2027</div>
@@ -351,12 +361,12 @@ function render(n){buf.fill(BG);const at=k=>n>=SS[k][0]&&n<SS[k][1],m=k=>n-SS[k]
  l.globalAlpha=.55;for(let i=0;i<64;i++){const a=TAU*i/64;l.fillRect(Math.round(8+8*Math.cos(a)),Math.round(8+8*Math.sin(a)),1,1)}})();
 
 /* ===== playback ===== */
-const SPEED=1.6,body=document.body;let raf,t0=0,landedFlag=false;
+const SPEED=2.2,body=document.body;let raf,t0=0,landedFlag=false;
 let replaying=false;
 function land(){if(landedFlag)return;landedFlag=true;cancelAnimationFrame(raf);body.classList.add('landed');try{sessionStorage.setItem('pqrs_landed','1')}catch(e){}
  if(replaying){replaying=false;setTimeout(()=>openAt('research'),900);return}
  setTimeout(()=>{hint.style.opacity=.9;setTimeout(()=>hint.style.opacity=0,4200)},1800)}
-/* tap the neutron star → replay the ∆P\Q boot, then open the research constellation */
+/* the boot plays once (SKIP ends it); the star opens the research constellation straight away */
 function replay(){if(!landedFlag)return;replaying=true;landedFlag=false;t0=0;buf.fill(BG);cx.putImageData(img,0,0);body.classList.remove('landed');raf=requestAnimationFrame(tick)}
 function tick(now){if(!t0)t0=now;const n=Math.floor((now-t0)*60*SPEED/1000);if(n>=TOTAL){land();return}render(n);raf=requestAnimationFrame(tick)}
 document.getElementById('skip').onclick=land;
@@ -398,10 +408,10 @@ function star(t){if(rs.classList.contains('on')&&burst<.01){requestAnimationFram
 requestAnimationFrame(star);
 const onStar=(x,y)=>Math.hypot(x-SX,y-SY)<Math.max(SR*3.2,34);
 fx.addEventListener('pointermove',e=>{const h=onStar(e.clientX,e.clientY);hover=h?1:0;fx.style.cursor=h?'pointer':'default'});
-fx.addEventListener('click',e=>{if(!onStar(e.clientX,e.clientY)||!landedFlag)return;burst=.9;hint.style.opacity=0;setTimeout(replay,420)});
+fx.addEventListener('click',e=>{if(!onStar(e.clientX,e.clientY)||!landedFlag)return;burst=.9;hint.style.opacity=0;setTimeout(()=>openAt('research'),300)});
 function close(){rs.classList.remove('on');if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 /* ===== every world is one tap away: objects in the sky, tabs above the page, and a link for each ===== */
-const WORLDS=[['research','Research','tl'],['realities','Realities','rv'],['manifolds','Manifolds','mv'],['glasses','Glasses','gl'],['vela','Vela','vm'],['film','∆CCC','fm']];
+const WORLDS=[['research','Research','tl'],['toolbox','Toolbox','tb'],['realities','Realities','rv'],['manifolds','Manifolds','mv'],['glasses','Glasses','gl'],['vela','Vela','vm'],['film','∆CCC','fm']];
 const tabs={},SEEN={};let holdTab=0;
 function mark(id){for(const k in tabs)if((tabs[k].getAttribute('aria-current')==='true')!==(k===id)){tabs[k].setAttribute('aria-current',k===id);if(k===id){const b=tabs[k],r=b.parentNode;r.scrollTo({left:b.offsetLeft-r.offsetLeft-r.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}}}
 function openAt(id){const w=WORLDS.find(q=>q[0]===id)||WORLDS[0],was=rs.classList.contains('on');rs.classList.add('on');holdTab=performance.now()+900;mark(w[0]);
@@ -416,8 +426,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{SEEN[e.target.id]=e.isInter
 const quiet=()=>!!SEEN.film||!SEEN.rvc;
 (()=>{const nav=document.getElementById('sky'),sv=nav.querySelector('svg'),NS='http://www.w3.org/2000/svg';
  /* x, y as a share of the screen: upright, then wide */
- const POS={realities:[[.17,.235],[.40,.20]],manifolds:[[.83,.215],[.90,.17]],glasses:[[.17,.655],[.44,.66]],film:[[.83,.635],[.89,.64]],vela:[[.5,.74],[.665,.80]]};
+ const POS={toolbox:[[.5,.2],[.18,.40]],realities:[[.17,.235],[.40,.20]],manifolds:[[.83,.215],[.90,.17]],glasses:[[.17,.655],[.44,.66]],film:[[.83,.635],[.89,.64]],vela:[[.5,.74],[.665,.80]]};
  const ART={
+  toolbox(g){g.strokeStyle='rgba(242,196,109,.55)';g.lineWidth=1.4;g.beginPath();g.roundRect(8.5,12.5,41,31,5);g.stroke();g.fillStyle='rgba(242,196,109,.10)';g.fill();g.fillStyle='#f2c46d';g.font='bold 15px ui-monospace,Menlo,monospace';g.fillText('\u276f',14,33);g.fillStyle='#4fd18b';g.fillRect(27,22,11,3);g.fillRect(27,29,7,3);g.fillStyle='#ff5a5f';g.fillRect(40,29,4,3);g.fillStyle='rgba(242,196,109,.55)';g.fillRect(20,47,18,2)},
   realities(g){g.fillStyle='#4fd18b';for(let i=0;i<5;i++)for(let j=0;j<5;j++)if([14,31,31,14,10][j]>>i&1)g.fillRect(17+i*5,16+j*5,4,4);g.strokeStyle='rgba(79,209,139,.5)';g.strokeRect(9.5,9.5,39,36)},
   manifolds(g){const c=['#ee6a3c','#f2c14e','#9fd8df','#2b6cc4'];for(let i=0;i<4;i++){g.fillStyle=c[i];g.fillRect(14+(i%2)*16,14+(i>>1)*16,13,13)}},
   glasses(g){g.strokeStyle='#4fb3ff';g.lineWidth=1.6;for(const x of[9,32]){g.beginPath();g.roundRect(x,22,17,13,5);g.stroke();g.fillStyle='rgba(79,179,255,.16)';g.fill()}g.beginPath();g.moveTo(26,27);g.quadraticCurveTo(29,24,32,27);g.stroke()},
@@ -706,6 +717,12 @@ function player(id,src,CH){const box=document.getElementById(id),$=c=>box.queryS
  document.addEventListener('pqrs:film',e=>{if(e.detail!==id)v.pause()});
  new MutationObserver(()=>{if(!rs.classList.contains('on'))v.pause()}).observe(rs,{attributes:true,attributeFilter:['class']});
 }
+player('tb','media/toolbox.mp4',[[0,'Toolbox','131 tools on thirteen shelves, in one slot of The Robin\'s dock.'],
+ [4,'Shelves','The folder now opens on two everyday shelves: Desk and Keys.'],
+ [9,'Desk','Notes, stickies, to-dos and a clipboard. Each note is private, public or kept on the device; the clipboard never leaves it.'],
+ [15,'Terminal','Every tool is a command, with pipes, history, one-line Rhai, WebAssembly and signed remote lines.'],
+ [23,'Keys','A keystroke becomes a real frame on a real wire: USB for the computer, HDMI-CEC for the TV, infrared for the box.'],
+ [29,'Coming','Coming to The Robin in 2027.']]);
 player('vm','media/vela-monitor.mp4',[[0,'Vela','A neutron star left by a supernova. It spins about 11 times a second.'],
  [7.4,'Pulse','We see a flash each time its beam sweeps past Earth. Here it is slowed 22 times.'],
  [18,'Glitches','Vela slows down, then suddenly speeds up. All 26 recorded glitches are here, 1969 to 2024. Bigger jumps ring lower and louder.'],
