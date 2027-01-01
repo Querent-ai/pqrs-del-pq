@@ -39,6 +39,13 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #x:hover{color:#f2c46d}
 #rs{overflow-y:auto}
 #rsw{margin:auto 0;width:100%;max-width:620px;padding:28px 0}
+/* the toolbox: what ships in every Reality */
+#tb{position:relative;margin:30px 0 0 30px;opacity:0;transform:translateY(8px);transition:opacity .9s ease .6s,transform .9s ease .6s}
+#rs.on #tb{opacity:1;transform:none}
+#tb::before{content:"";position:absolute;left:-25px;top:-30px;height:38px;border-left:1px dashed rgba(242,196,109,.45)}
+#tb::after{content:"";position:absolute;left:-29px;top:10px;width:9px;height:9px;border-radius:50%;border:1.5px dashed #f2c46d}
+#tbv{display:block;width:100%;height:auto;aspect-ratio:16/9;margin:10px 0 8px;border-radius:6px;background:#03040a;box-shadow:0 0 0 1px #1d2130,0 0 48px rgba(242,196,109,.07)}
+#tbb{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:11px;letter-spacing:.18em;color:#6d7390;text-transform:uppercase}
 #rv{position:relative;margin:30px 0 0 30px;opacity:0;transform:translateY(8px);transition:opacity .9s ease .75s,transform .9s ease .75s}
 #rs.on #rv{opacity:1;transform:none}
 #rv::before{content:"";position:absolute;left:-25px;top:-30px;height:38px;border-left:1px dashed rgba(79,209,139,.45)}
@@ -127,6 +134,13 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   <div class="it" style="transition-delay:.25s"><div class="y">2013</div><div class="t">Fractal dimension × 2D/3D wavelets</div><div class="v">multi-attribute seismic · <a href="https://doi.org/10.2118/164417-MS" target="_blank" rel="noopener">SPE-164417-MS</a> · Manama</div></div>
   <div class="it" style="transition-delay:.35s"><div class="y">2013</div><div class="t">Gangotri glacier · InSAR coherence &amp; ASTER</div><div class="v"><i>Int. J. Remote Sensing</i> 34(24) · with Famiglietti, Fielding, Crippen, Syed, Gupta</div></div>
   <div class="it" style="transition-delay:.45s"><div class="y">NOW</div><div class="t">Quantum intelligence</div><div class="v">PQRS · The Querent · ∆P\Q</div></div>
+ </div>
+ <div id="tb">
+  <div class="y">NEXT · 2027</div>
+  <div class="t">The Toolbox</div>
+  <div class="v">every Reality opens on an everyday desk: notes, stickies, to-dos and a clipboard that never leaves the device. Beside it, a terminal where every tool is a command, and keys that drive the TV, the set-top box and the computer over their own wires.</div>
+  <video id="tbv" src="media/toolbox.mp4" poster="media/toolbox.jpg" muted loop playsinline autoplay preload="metadata" aria-label="The Toolbox: the desk, the terminal and the room"></video>
+  <div id="tbb"><span>131 tools</span><span>13 shelves</span><span>desk · keys · terminal</span></div>
  </div>
  <div id="rv">
   <div class="y">NEXT · 2027</div>
@@ -290,12 +304,12 @@ function render(n){buf.fill(BG);const at=k=>n>=SS[k][0]&&n<SS[k][1],m=k=>n-SS[k]
  l.globalAlpha=.55;for(let i=0;i<64;i++){const a=TAU*i/64;l.fillRect(Math.round(8+8*Math.cos(a)),Math.round(8+8*Math.sin(a)),1,1)}})();
 
 /* ===== playback ===== */
-const SPEED=1.6,body=document.body;let raf,t0=0,landedFlag=false;
+const SPEED=2.2,body=document.body;let raf,t0=0,landedFlag=false;
 let replaying=false;
 function land(){if(landedFlag)return;landedFlag=true;cancelAnimationFrame(raf);body.classList.add('landed');try{sessionStorage.setItem('pqrs_landed','1')}catch(e){}
  if(replaying){replaying=false;setTimeout(()=>rs.classList.add('on'),900);return}
- setTimeout(()=>{hint.style.opacity=.9;setTimeout(()=>hint.style.opacity=0,4200)},1800)}
-/* tap the neutron star → replay the ∆P\Q boot, then open the research constellation */
+ setTimeout(()=>rs.classList.add('on'),900)}
+/* the boot plays once (SKIP ends it); landing opens the constellation, and the star opens it again */
 function replay(){if(!landedFlag)return;replaying=true;landedFlag=false;t0=0;buf.fill(BG);cx.putImageData(img,0,0);body.classList.remove('landed');raf=requestAnimationFrame(tick)}
 function tick(now){if(!t0)t0=now;const n=Math.floor((now-t0)*60*SPEED/1000);if(n>=TOTAL){land();return}render(n);raf=requestAnimationFrame(tick)}
 document.getElementById('skip').onclick=land;
@@ -337,8 +351,8 @@ function star(t){g.clearRect(0,0,FW,FH);
 requestAnimationFrame(star);
 const onStar=(x,y)=>Math.hypot(x-SX,y-SY)<Math.max(SR*3.2,34);
 fx.addEventListener('pointermove',e=>{const h=onStar(e.clientX,e.clientY);hover=h?1:0;fx.style.cursor=h?'pointer':'default'});
-fx.addEventListener('click',e=>{if(!onStar(e.clientX,e.clientY)||!landedFlag)return;burst=.9;hint.style.opacity=0;setTimeout(replay,420)});
-function close(){rs.classList.remove('on')}
+fx.addEventListener('click',e=>{if(!onStar(e.clientX,e.clientY)||!landedFlag)return;burst=.9;hint.style.opacity=0;setTimeout(()=>rs.classList.add('on'),300)});
+function close(){rs.classList.remove('on');hint.style.opacity=.9;setTimeout(()=>hint.style.opacity=0,4200)}
 document.getElementById('x').onclick=close;rs.addEventListener('click',e=>{if(e.target===rs)close()});
 
 /* ===== Realities: a quiet clip of the upcoming OS (public cut, no internals) ===== */
